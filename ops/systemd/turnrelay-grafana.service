@@ -1,0 +1,19 @@
+[Unit]
+Description=Local Grafana for FastGraph and TurnRelay
+After=turnrelay-prometheus.service
+
+[Service]
+WorkingDirectory=%h/AAA_agent/observability/grafana-local/usr/share/grafana
+Environment=GF_SERVER_HTTP_ADDR=127.0.0.1
+Environment=GF_SERVER_HTTP_PORT=33000
+Environment=GF_PATHS_DATA=%h/AAA_agent/observability/grafana-data
+Environment=GF_PATHS_LOGS=%h/AAA_agent/observability/grafana-logs
+Environment=GF_PATHS_PLUGINS=%h/AAA_agent/observability/grafana-plugins
+Environment=GF_PATHS_PROVISIONING=%h/AAA_agent/observability/provisioning
+Environment=GF_ANALYTICS_REPORTING_ENABLED=false
+ExecStart=%h/AAA_agent/observability/grafana-local/usr/share/grafana/bin/grafana server --homepath=%h/AAA_agent/observability/grafana-local/usr/share/grafana
+Restart=on-failure
+RestartSec=5
+
+[Install]
+WantedBy=default.target

@@ -1,0 +1,14 @@
+[Unit]
+Description=TurnRelay Agent API
+After=network.target
+
+[Service]
+WorkingDirectory=%h/AAA_agent/TurnRelay
+ExecStart=%h/AAA_agent/TurnRelay/.venv/bin/python -m agent.main --model-env ../FastGraph-Agent-Engine-main/.env.development
+Restart=on-failure
+RestartSec=5
+UMask=0077
+NoNewPrivileges=true
+
+[Install]
+WantedBy=default.target

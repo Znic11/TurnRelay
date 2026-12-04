@@ -1,0 +1,9 @@
+[Unit]
+Description=Score previously unscored TurnRelay conversations
+
+[Service]
+Type=oneshot
+WorkingDirectory=%h/AAA_agent/TurnRelay
+ExecStart=%h/AAA_agent/TurnRelay/.venv/bin/python -m agent.main evaluate --model-env ../FastGraph-Agent-Engine-main/.env.development
+UMask=0077
+NoNewPrivileges=true
